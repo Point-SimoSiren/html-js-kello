@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kello</title>
+</head>
+<body style="text-align: center;">
+    
+    <div id="page" style="min-height: 700px;">
+        
+
+        <!-- Tänne tulee footer palkki-->
+         <h4 id="place"></h4>
+
+    </div>
+
+    <script>
+
+        function updateTime() {
+        // PVM haku footeriin -------------------
+         const nyt = new Date();
+        // Muotoilu suomeksi:
+        const suomeksi = nyt.toLocaleString("fi-FI", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+             timeZone: "America/Denver"
+            });
+
+        // Tulostetaan koko Date-olio oletusmuodossa
+         document.getElementById("place").textContent = suomeksi;
+        }
+        
+        // kutsutaan heti kerran aluksi
+        updateTime()
+
+        // ja sen jälkeen joka sekunti (1000 ms)
+        setInterval(updateTime, 1000)
+
+    </script>
+
+</body>
+</html>
